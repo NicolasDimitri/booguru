@@ -1,0 +1,17 @@
+.about-page {
+  max-width: 680px;
+  padding-block: var(--space-10) var(--space-12);
+}
+
+.about-page h1 {
+  font-size: var(--fs-3xl);
+  color: var(--color-ink);
+  margin-bottom: var(--space-6);
+}
+
+.about-page p {
+  color: var(--color-ink-soft);
+  line-height: 1.8;
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-lg);
+}

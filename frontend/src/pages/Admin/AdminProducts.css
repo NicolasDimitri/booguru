@@ -1,0 +1,59 @@
+.admin-products__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-5);
+}
+
+.admin-products__header h1 {
+  font-size: var(--fs-2xl);
+  color: var(--color-ink);
+}
+
+.admin-products__stock-edit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.admin-products__stock-edit input {
+  width: 60px;
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid var(--color-terracotta);
+  border-radius: var(--radius-sm);
+}
+
+.admin-products__stock-edit button {
+  background: none;
+  border: none;
+  font-weight: 700;
+}
+
+.admin-products__stock-display {
+  background: none;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.admin-products__backorder-tag {
+  font-size: var(--fs-xs);
+  color: var(--color-teal-dark);
+}
+
+.admin-products__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.admin-products__remove {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}

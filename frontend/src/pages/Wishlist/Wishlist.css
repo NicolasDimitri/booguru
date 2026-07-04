@@ -1,0 +1,26 @@
+.wishlist-page {
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.wishlist-page h1 {
+  font-size: var(--fs-3xl);
+  color: var(--color-ink);
+  margin-bottom: var(--space-6);
+}
+
+.wishlist-guest {
+  text-align: center;
+  padding-block: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.wishlist-guest h1 {
+  font-size: var(--fs-2xl);
+}
+
+.wishlist-guest p {
+  color: var(--color-ink-soft);
+}

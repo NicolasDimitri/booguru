@@ -1,0 +1,62 @@
+.shipping-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.shipping-picker__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.shipping-picker__option:hover {
+  border-color: var(--color-mustard);
+}
+
+.shipping-picker__option--selected {
+  border-color: var(--color-terracotta);
+  background-color: rgba(217, 113, 78, 0.06);
+}
+
+.shipping-picker__option input {
+  accent-color: var(--color-terracotta);
+  width: 18px;
+  height: 18px;
+}
+
+.shipping-picker__details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.shipping-picker__carrier {
+  font-weight: 600;
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+}
+
+.shipping-picker__deadline {
+  font-size: var(--fs-xs);
+  color: var(--color-ink-soft);
+}
+
+.shipping-picker__price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-terracotta-dark);
+}
+
+.shipping-picker__loading,
+.shipping-picker__empty {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+  text-align: center;
+  padding: var(--space-4);
+}

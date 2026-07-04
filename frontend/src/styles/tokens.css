@@ -1,0 +1,96 @@
+/**
+ * Design Tokens — Booguru
+ * ========================
+ * Paleta inspirada nas fotografias reais dos amigurumis: tons quentes de
+ * lã (terracota, mostarda, rosa) sobre fundo creme de estúdio, com o
+ * marrom escuro dos olhinhos de botão como cor de texto.
+ *
+ * Tipografia: Fredoka (display, arredondada e "fofa", ecoando a forma
+ * redonda das cabeças dos amigurumis) + Nunito Sans (corpo, legível).
+ */
+
+:root {
+  /* ---------- Cores de marca ----------
+   * Baseadas na logo oficial da Booguru: círculo amarelo-mostarda com
+   * ilustração de gatinho (orelhas no "B", rabo enrolado no "g") em preto.
+   */
+  --color-cream: #faf3e8; /* fundo principal — like o estúdio claro das fotos */
+  --color-cream-dark: #f0e6d2; /* fundo secundário / cards */
+  --color-mustard: #f4b537; /* cor de marca PRIMÁRIA — fundo da logo */
+  --color-mustard-dark: #d99a1f;
+  --color-terracotta: #d9714e; /* acento secundário — coelhinho bege/ursinho */
+  --color-terracotta-dark: #b85738;
+  --color-rose: #e37b96; /* acento terciário — gatinho */
+  --color-rose-dark: #c75c79;
+  --color-teal: #7c9a92; /* acento frio — morcego/tubarão */
+  --color-teal-dark: #5f7d74;
+  --color-brand-black: #221d17; /* preto quase puro da ilustração da logo */
+
+  /* ---------- Neutros / texto ---------- */
+  --color-ink: #3a3530; /* texto principal — olhinhos de botão */
+  --color-ink-soft: #6b6258; /* texto secundário */
+  --color-white: #ffffff;
+  --color-border: #e5d9c3;
+
+  /* ---------- Estados ---------- */
+  --color-success: #6b9b6e;
+  --color-danger: #c75c4f;
+  --color-warning: #d99a1f;
+  --color-info: #5f8a9b;
+
+  /* ---------- Tipografia ---------- */
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: 3rem;
+
+  /* ---------- Espaçamento ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 6rem;
+
+  /* ---------- Raio de borda — bem arredondado, como os bonecos ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-full: 999px;
+
+  /* ---------- Sombras ---------- */
+  --shadow-sm: 0 2px 8px rgba(58, 53, 48, 0.08);
+  --shadow-md: 0 8px 24px rgba(58, 53, 48, 0.12);
+  --shadow-lg: 0 16px 40px rgba(58, 53, 48, 0.16);
+
+  /* ---------- Layout ---------- */
+  --header-height: 4.5rem;
+  --container-max: 1280px;
+
+  /* ---------- Transições ---------- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+/* Respeita preferência do usuário por menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

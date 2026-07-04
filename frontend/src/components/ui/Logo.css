@@ -1,0 +1,21 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.logo__icon {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.logo__wordmark {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--color-brand-black);
+}
+
+.logo__wordmark--light {
+  color: var(--color-mustard);
+}

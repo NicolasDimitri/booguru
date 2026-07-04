@@ -1,0 +1,220 @@
+# ==============================================================================
+# Docker Compose — Booguru (ambiente de desenvolvimento local)
+# ------------------------------------------------------------------------------
+# Sobe a stack completa do Supabase (PostgreSQL + Auth + PostgREST + Realtime
+# + Storage + Studio) e o frontend React, tudo com um único comando:
+#
+#   docker compose up
+#
+# Isso permite que qualquer pessoa rode o projeto localmente sem precisar
+# instalar Node.js, PostgreSQL ou qualquer outra dependência na máquina —
+# apenas Docker e Docker Compose.
+#
+# Acesso após subir:
+#   Frontend:        http://localhost:5173
+#   Supabase Studio:  http://localhost:54323  (interface visual do banco)
+#   API REST:         http://localhost:54321
+#   Inbucket (e-mails de teste): http://localhost:54324
+# ==============================================================================
+
+name: booguru
+
+services:
+  # ----------------------------------------------------------------------
+  # Banco de dados PostgreSQL, com as migrations e o seed aplicados
+  # automaticamente na primeira inicialização (via /docker-entrypoint-initdb.d).
+  # ----------------------------------------------------------------------
+  db:
+    image: supabase/postgres:15.6.1.146
+    container_name: booguru_db
+    restart: unless-stopped
+    ports:
+      - '54322:5432'
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-with-at-least-32-characters-long}
+    volumes:
+      - booguru_db_data:/var/lib/postgresql/data
+      # O entrypoint oficial do Postgres só executa arquivos *.sh/*.sql que
+      # estão DIRETAMENTE na raiz de /docker-entrypoint-initdb.d (não entra
+      # em subpastas automaticamente). Por isso montamos um único script
+      # orquestrador na raiz, que por sua vez aplica cada subpasta na ordem
+      # correta (roles -> migrations -> seed) usando psql.
+      - ./docker/run-init-scripts.sh:/docker-entrypoint-initdb.d/01-run-all.sh:ro
+      - ./docker/init-scripts:/docker-entrypoint-initdb.d/00-roles:ro
+      - ./database/migrations:/docker-entrypoint-initdb.d/01-migrations:ro
+      - ./database/seed:/docker-entrypoint-initdb.d/02-seed:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ----------------------------------------------------------------------
+  # GoTrue: serviço de autenticação do Supabase (signup, login, JWT, etc).
+  # ----------------------------------------------------------------------
+  auth:
+    image: supabase/gotrue:v2.158.1
+    container_name: booguru_auth
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '9999:9999'
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      API_EXTERNAL_URL: http://localhost:54321
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://postgres:postgres@db:5432/postgres?search_path=auth
+      GOTRUE_SITE_URL: http://localhost:5173
+      GOTRUE_URI_ALLOW_LIST: '*'
+      GOTRUE_DISABLE_SIGNUP: 'false'
+      GOTRUE_JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-with-at-least-32-characters-long}
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_MAILER_AUTOCONFIRM: 'true' # Em dev local, dispensa confirmação de e-mail
+      GOTRUE_SMTP_HOST: inbucket
+      GOTRUE_SMTP_PORT: 2500
+      GOTRUE_SMTP_USER: fake_mail_user
+      GOTRUE_SMTP_PASS: fake_mail_password
+      GOTRUE_SMTP_SENDER_NAME: Booguru
+
+  # ----------------------------------------------------------------------
+  # PostgREST: gera automaticamente a API REST a partir do schema do banco,
+  # respeitando as políticas de RLS de cada tabela.
+  # ----------------------------------------------------------------------
+  rest:
+    image: postgrest/postgrest:v12.2.3
+    container_name: booguru_rest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '3001:3000'
+    environment:
+      PGRST_DB_URI: postgres://postgres:postgres@db:5432/postgres
+      PGRST_DB_SCHEMAS: public,storage
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-with-at-least-32-characters-long}
+      PGRST_DB_USE_LEGACY_GUCS: 'false'
+
+  # ----------------------------------------------------------------------
+  # Realtime: emite eventos via WebSocket quando linhas são inseridas/
+  # atualizadas (usado pelo chat de suporte em tempo real).
+  # ----------------------------------------------------------------------
+  realtime:
+    image: supabase/realtime:v2.30.23
+    container_name: booguru_realtime
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '4000:4000'
+    environment:
+      PORT: 4000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: postgres
+      DB_AFTER_CONNECT_QUERY: 'SET search_path TO _realtime'
+      DB_ENC_KEY: supabaserealtime
+      API_JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-with-at-least-32-characters-long}
+      SECRET_KEY_BASE: UpNVntn3cDxHJpq99YMc1T1AQgQpc8kfYTuRgBiYa15BLrx8etQoXz3gZv1/u2oq
+      ERL_AFLAGS: -proto_dist inet_tcp
+      ENABLE_TAILSCALE: 'false'
+      DNS_NODES: "''"
+
+  # ----------------------------------------------------------------------
+  # Storage: API de armazenamento de arquivos (imagens dos produtos),
+  # com os arquivos persistidos em um volume local.
+  # ----------------------------------------------------------------------
+  storage:
+    image: supabase/storage-api:v1.11.13
+    container_name: booguru_storage
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      rest:
+        condition: service_started
+    ports:
+      - '5000:5000'
+    environment:
+      ANON_KEY: ${SUPABASE_ANON_KEY:-PLACEHOLDER_SUPABASE_ANON_KEY}
+      SERVICE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-PLACEHOLDER_SUPABASE_SERVICE_ROLE_KEY}
+      POSTGREST_URL: http://rest:3000
+      PGRST_JWT_SECRET: ${JWT_SECRET:-super-secret-jwt-token-with-at-least-32-characters-long}
+      DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
+      FILE_SIZE_LIMIT: 52428800
+      STORAGE_BACKEND: file
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      TENANT_ID: booguru
+      REGION: local
+      GLOBAL_S3_BUCKET: ''
+    volumes:
+      - booguru_storage_data:/var/lib/storage
+
+  # ----------------------------------------------------------------------
+  # Inbucket: caixa de e-mail de teste, captura e-mails de confirmação de
+  # cadastro e redefinição de senha enviados pelo GoTrue em desenvolvimento.
+  # ----------------------------------------------------------------------
+  inbucket:
+    image: inbucket/inbucket:stable
+    container_name: booguru_inbucket
+    restart: unless-stopped
+    ports:
+      - '54324:9000'
+
+  # ----------------------------------------------------------------------
+  # Kong: gateway que unifica auth, rest, realtime e storage sob uma única
+  # porta (54321), espelhando como o Supabase hospedado funciona.
+  # ----------------------------------------------------------------------
+  kong:
+    image: kong:2.8.1
+    container_name: booguru_kong
+    restart: unless-stopped
+    depends_on:
+      - auth
+      - rest
+      - realtime
+      - storage
+    ports:
+      - '54321:8000'
+    environment:
+      KONG_DATABASE: 'off'
+      KONG_DECLARATIVE_CONFIG: /var/lib/kong/kong.yml
+      KONG_DNS_ORDER: LAST,A,CNAME
+      KONG_PLUGINS: request-transformer,cors,key-auth,acl
+    volumes:
+      - ./docker/kong.yml:/var/lib/kong/kong.yml:ro
+
+  # ----------------------------------------------------------------------
+  # Frontend: aplicação React (Vite), com hot-reload via volume montado.
+  # ----------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: booguru_frontend
+    restart: unless-stopped
+    depends_on:
+      - kong
+    ports:
+      - '5173:5173'
+    environment:
+      VITE_SUPABASE_URL: http://localhost:54321
+      VITE_SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-PLACEHOLDER_SUPABASE_ANON_KEY}
+    volumes:
+      - ./frontend:/app
+      - booguru_frontend_node_modules:/app/node_modules
+
+volumes:
+  booguru_db_data:
+  booguru_storage_data:
+  booguru_frontend_node_modules:

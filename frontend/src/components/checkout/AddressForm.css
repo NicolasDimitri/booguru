@@ -1,0 +1,17 @@
+.address-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.address-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 480px) {
+  .address-form__row {
+    grid-template-columns: 1fr;
+  }
+}

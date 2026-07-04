@@ -1,0 +1,230 @@
+.account-layout {
+  padding-block: var(--space-8) var(--space-12);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-8);
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.account-nav a {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.account-nav a:hover {
+  background-color: var(--color-cream-dark);
+}
+
+.account-nav a.active {
+  background-color: var(--color-terracotta);
+  color: var(--color-white);
+}
+
+.account-empty {
+  text-align: center;
+  padding: var(--space-10) 0;
+  color: var(--color-ink-soft);
+}
+
+.account-empty a {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-terracotta);
+}
+
+/* ---------- Pedidos ---------- */
+.my-orders {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.my-orders__link {
+  display: block;
+}
+
+.my-orders__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.my-orders__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.my-orders__number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.my-orders__details {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+}
+
+.my-orders__total {
+  font-weight: 700;
+  color: var(--color-terracotta-dark);
+}
+
+/* ---------- Detalhe do pedido ---------- */
+.order-detail__back {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-terracotta);
+}
+
+.order-detail__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.order-detail__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.order-detail__header h1 {
+  font-size: var(--fs-xl);
+}
+
+.order-detail__header span {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+}
+
+.order-detail__pix,
+.order-detail__boleto {
+  text-align: center;
+  background-color: var(--color-cream-dark);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+
+.order-detail__pix img {
+  width: 200px;
+  margin: var(--space-3) auto;
+}
+
+.order-detail__pix-code {
+  display: block;
+  word-break: break-all;
+  background-color: var(--color-white);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  margin-top: var(--space-2);
+}
+
+.order-detail__items,
+.order-detail__totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.order-detail__item {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order-detail__item--total {
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  border-bottom: none;
+}
+
+/* ---------- Perfil ---------- */
+.profile-settings-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 480px;
+}
+
+.profile-settings__avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.profile-settings__avatar img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--color-cream-dark);
+}
+
+.profile-settings__avatar-upload {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--color-terracotta);
+  cursor: pointer;
+  border: 2px solid var(--color-terracotta);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+}
+
+.profile-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---------- Endereços ---------- */
+.my-addresses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.my-addresses__card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.my-addresses__card p {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .account-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}

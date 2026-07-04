@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  line-height: 1.4;
+}
+
+.badge--terracotta {
+  background-color: rgba(217, 113, 78, 0.15);
+  color: var(--color-terracotta-dark);
+}
+
+.badge--mustard {
+  background-color: rgba(244, 185, 66, 0.2);
+  color: var(--color-mustard-dark);
+}
+
+.badge--rose {
+  background-color: rgba(227, 123, 150, 0.15);
+  color: var(--color-rose-dark);
+}
+
+.badge--teal {
+  background-color: rgba(124, 154, 146, 0.18);
+  color: var(--color-teal-dark);
+}
+
+.badge--neutral {
+  background-color: var(--color-cream-dark);
+  color: var(--color-ink-soft);
+}
+
+.badge--danger {
+  background-color: rgba(199, 92, 79, 0.15);
+  color: var(--color-danger);
+}

@@ -1,0 +1,207 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-cream);
+  border-bottom: 2px dashed var(--color-border);
+  height: var(--header-height);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: var(--space-4);
+}
+
+.header__logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-base);
+}
+
+.header__nav a {
+  color: var(--color-ink);
+  transition: color var(--transition-fast);
+}
+
+.header__nav a:hover {
+  color: var(--color-terracotta);
+}
+
+.header__admin-link {
+  color: var(--color-rose-dark) !important;
+}
+
+.header__nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.header__logout-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  font-size: var(--fs-base);
+}
+
+.header__logout-btn:hover {
+  color: var(--color-danger);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.header__search input {
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-white);
+  font-size: var(--fs-sm);
+  width: 220px;
+}
+
+.header__search input:focus {
+  outline: none;
+  border-color: var(--color-terracotta);
+}
+
+.header__search--mobile {
+  display: none;
+}
+
+.header__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-cream-dark);
+  font-size: var(--fs-lg);
+  position: relative;
+  transition: background-color var(--transition-fast);
+}
+
+.header__icon-btn:hover {
+  background-color: var(--color-border);
+}
+
+.header__cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--color-terracotta);
+  color: var(--color-white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.header__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-mustard);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.header__menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: var(--fs-xl);
+  color: var(--color-ink);
+}
+
+/* ---------- Responsivo: tablet/mobile ---------- */
+@media (max-width: 900px) {
+  .header__search--desktop {
+    display: none;
+  }
+
+  .header__search--mobile {
+    display: block;
+    width: 100%;
+  }
+
+  .header__search--mobile input {
+    width: 100%;
+  }
+
+  .header__menu-toggle {
+    display: block;
+  }
+
+  .header__nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+    background-color: var(--color-cream);
+    padding: var(--space-5);
+    border-bottom: 2px dashed var(--color-border);
+    transform: translateY(-110%);
+    opacity: 0;
+    transition: transform var(--transition-base), opacity var(--transition-base);
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+  }
+
+  .header__nav--open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .header__nav-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .header__logo {
+    font-size: var(--fs-xl);
+  }
+
+  .header__icon-btn,
+  .header__avatar {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: var(--fs-base);
+  }
+}

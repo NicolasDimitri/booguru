@@ -1,0 +1,19 @@
+# ==============================================================================
+# Dockerfile.dev — usado pelo docker-compose para desenvolvimento local.
+# Instala as dependências dentro do container, então a máquina do
+# desenvolvedor não precisa ter Node.js instalado.
+# ==============================================================================
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copia apenas os manifests primeiro, para aproveitar o cache de camadas do
+# Docker — só reinstala dependências quando package.json muda.
+COPY package.json package-lock.json* ./
+RUN npm install
+
+# O restante do código é montado via volume no docker-compose.yml, então
+# não precisa ser copiado aqui — isso permite hot-reload sem rebuild.
+EXPOSE 5173
+
+CMD ["npm", "run", "dev"]

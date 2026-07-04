@@ -1,0 +1,119 @@
+.checkout {
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.checkout h1 {
+  font-size: var(--fs-3xl);
+  color: var(--color-ink);
+  margin-bottom: var(--space-5);
+}
+
+.checkout__steps {
+  display: flex;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.checkout__step--active {
+  color: var(--color-terracotta-dark);
+}
+
+.checkout__layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.checkout__main h2 {
+  font-size: var(--fs-xl);
+  color: var(--color-ink);
+  margin-bottom: var(--space-4);
+}
+
+.checkout__address-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.checkout__address-option {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.checkout__address-option--selected {
+  border-color: var(--color-terracotta);
+  background-color: rgba(217, 113, 78, 0.06);
+}
+
+.checkout__address-option input {
+  accent-color: var(--color-terracotta);
+  margin-top: 4px;
+}
+
+.checkout__address-option p {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+}
+
+.checkout__new-address {
+  margin-bottom: var(--space-5);
+}
+
+.checkout__new-address summary {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-terracotta);
+  cursor: pointer;
+  margin-bottom: var(--space-4);
+}
+
+.checkout__actions-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-5);
+}
+
+.checkout__back-btn {
+  margin-top: var(--space-4);
+}
+
+.checkout__summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checkout__summary-line--total {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  color: var(--color-ink);
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  .checkout__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkout__steps {
+    gap: var(--space-3);
+    font-size: var(--fs-xs);
+  }
+}
